@@ -37,10 +37,6 @@ class SharedSettingsChanges implements SharedChangeStrategies
     /** @return list<string> */
     private function settings(): array
     {
-        if (config('laravel-sitemap.shared.settings', []) !== []) {
-            throw new LogicException('Move laravel-sitemap.shared.settings to laravel-sitemap-spatie-settings.shared.');
-        }
-
         $settings = config('laravel-sitemap-spatie-settings.shared', []);
 
         if (! is_array($settings) || ! array_is_list($settings)) {

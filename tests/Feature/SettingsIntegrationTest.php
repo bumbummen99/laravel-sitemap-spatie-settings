@@ -244,26 +244,6 @@ class SettingsIntegrationTest extends TestCase
         $this->assertSame([$own], app(SitemapEntries::class)->strategies($tracking));
     }
 
-    public function test_it_rejects_shared_settings_in_the_core_config(): void
-    {
-        $entry = new class extends SitemapEntry
-        {
-            public function getUrl(): string
-            {
-                return 'https://example.test/legacy';
-            }
-
-            public function modificationPage(): ?string
-            {
-                return 'legacy';
-            }
-        };
-        config(['laravel-sitemap.shared.settings' => [FixtureSettings::class]]);
-
-        expect(fn () => app(SitemapEntries::class)->strategies($entry))
-            ->toThrow(LogicException::class, 'Move laravel-sitemap.shared.settings to laravel-sitemap-spatie-settings.shared.');
-    }
-
     public function test_settings_strategy_rejects_empty_or_untracked_settings(): void
     {
         expect(fn () => new SettingsChanges([]))
