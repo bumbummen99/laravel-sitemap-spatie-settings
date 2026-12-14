@@ -5,80 +5,57 @@
 <p align="center">
     <a href="https://packagist.org/packages/skyraptor/laravel-sitemap-spatie-settings"><img src="https://img.shields.io/packagist/v/skyraptor/laravel-sitemap-spatie-settings.svg?style=flat-square" alt="Packagist"></a>
     <a href="https://packagist.org/packages/skyraptor/laravel-sitemap-spatie-settings"><img src="https://img.shields.io/packagist/php-v/skyraptor/laravel-sitemap-spatie-settings.svg?style=flat-square" alt="PHP from Packagist"></a>
-    <a href="https://packagist.org/packages/skyraptor/laravel-sitemap-spatie-settings"><img src="https://badge.laravel.cloud/badge/skyraptor/laravel-sitemap-spatie-settings?style=flat" alt="Laravel versions"></a>
-    <a href="https://github.com/skyraptor/laravel-sitemap-spatie-settings/actions"><img alt="GitHub Workflow Status (master)" src="https://img.shields.io/github/actions/workflow/status/skyraptor/laravel-sitemap-spatie-settings/tests.yml?branch=master&label=Tests&style=flat-square"></a>
-    <a href="https://packagist.org/packages/skyraptor/laravel-sitemap-spatie-settings"><img src="https://img.shields.io/packagist/dt/skyraptor/laravel-sitemap-spatie-settings.svg?style=flat-square" alt="Total Downloads"></a>
+    <a href="https://github.com/bumbummen99/laravel-sitemap-spatie-settings/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/bumbummen99/laravel-sitemap-spatie-settings/tests.yml?branch=master&label=Tests&style=flat-square"></a>
 </p>
 
-Spatie Settings Integration for Laravel Sitemap
+Connects [Spatie Laravel Settings](https://github.com/spatie/laravel-settings) to [Laravel Sitemap](https://github.com/bumbummen99/laravel-sitemap), recording sitemap changes when tracked settings are saved and keeping cached settings aligned with committed page revisions.
 
 ## Installation
-
-You can install the package via Composer:
 
 ```bash
 composer require skyraptor/laravel-sitemap-spatie-settings
 ```
 
-You may publish all of the package's resources at once:
-
-```bash
-php artisan vendor:publish --tag="laravel-sitemap-spatie-settings"
-```
-
-Or, you may publish each resource individually:
-
-### Publishing the Configuration File
-
-```bash
-php artisan vendor:publish --tag="laravel-sitemap-spatie-settings-config"
-```
-
-### Publishing and Running the Migrations
-
-```bash
-php artisan vendor:publish --tag="laravel-sitemap-spatie-settings-migrations"
-php artisan migrate
-```
-
-### Publishing the Views
-
-```bash
-php artisan vendor:publish --tag="laravel-sitemap-spatie-settings-views"
-```
-
-### Publishing the Translations
-
-```bash
-php artisan vendor:publish --tag="laravel-sitemap-spatie-settings-lang"
-```
-
-### Publishing the Public Assets
-
-```bash
-php artisan vendor:publish --tag="laravel-sitemap-spatie-settings-assets"
-```
+Composer auto-discovers the service provider. The package requires Laravel Sitemap and `spatie/laravel-settings` 3.10.2 or newer in the 3.x series. No additional configuration or migrations are required.
 
 ## Usage
 
-<!-- Add a basic usage example here. -->
+Use the integration's trait and contract on settings that affect sitemap URLs:
 
-## Changelog
+```php
+use SkyRaptor\LaravelSitemapSpatieSettings\Concerns\TracksSitemapSettings;
+use SkyRaptor\LaravelSitemapSpatieSettings\Contracts\TrackedSettings;
+use Spatie\LaravelSettings\Settings;
 
-Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
+class SiteSettings extends Settings implements TrackedSettings
+{
+    use TracksSitemapSettings;
 
-## Contributing
+    public string $title;
 
-Thank you for considering contributing to Laravel Sitemap Spatie Settings! Please review our [contributing guide](.github/CONTRIBUTING.md) to get started.
+    public static function group(): string
+    {
+        return 'site';
+    }
+}
+```
 
-## Security Vulnerabilities
+Declare the settings dependency on the sitemap entry:
 
-Please review [our security policy](.github/SECURITY.md) on how to report security vulnerabilities.
+```php
+use SkyRaptor\LaravelSitemapSpatieSettings\ChangeStrategies\SettingsChanges;
 
-## Credits
+public function changeStrategies(): array
+{
+    return [new SettingsChanges([SiteSettings::class])];
+}
+```
 
-- [Patrick Henninger](https://github.com/skyraptor)
-- [All Contributors](../../contributors)
+The entry must have a stable `modificationPage()`. Alternatively, list settings classes under `shared` in the `laravel-sitemap-spatie-settings` config to make every entry with a modification page depend on them.
+
+Saving tracked settings records the affected page changes in the same transaction. The Spatie database repository must use Laravel's default database connection, including when using a custom settings property model.
+
+When Spatie's settings cache is enabled, this package validates cached values against committed and pending sitemap page revisions. Saves do not write to the settings cache; the next read refreshes stale values. Untracked settings keep their normal Spatie cache behavior.
 
 ## License
 

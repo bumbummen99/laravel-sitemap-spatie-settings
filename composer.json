@@ -1,13 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
     "name": "skyraptor/laravel-sitemap-spatie-settings",
-    "description": "Spatie Settings Integration for Laravel Sitemap",
+    "description": "Spatie Laravel Settings integration for Laravel Sitemap",
     "keywords": [
         "laravel",
         "skyraptor",
         "laravel-sitemap-spatie-settings"
     ],
-    "homepage": "https://github.com/skyraptor/laravel-sitemap-spatie-settings",
+    "homepage": "https://github.com/bumbummen99/laravel-sitemap-spatie-settings",
     "license": "AGPL-3.0-only",
     "authors": [
         {
@@ -18,7 +18,9 @@
     ],
     "require": {
         "php": "^8.3",
-        "illuminate/support": "^12.0||^13.0"
+        "illuminate/support": "^12.0||^13.0",
+        "skyraptor/laravel-sitemap": "dev-feat/spatie-settings-companion",
+        "spatie/laravel-settings": "^3.10.2"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
@@ -74,6 +76,16 @@
         "test:unit": [
             "vendor/bin/pest --parallel"
         ],
+        "test:mysql": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv SITEMAP_TEST_DATABASE=mysql",
+            "vendor/bin/pest"
+        ],
+        "test:pgsql": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv SITEMAP_TEST_DATABASE=pgsql",
+            "vendor/bin/pest"
+        ],
         "test": [
             "@analyse",
             "@lint:check",
@@ -88,10 +100,7 @@
         "laravel": {
             "providers": [
                 "SkyRaptor\\LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettingsServiceProvider"
-            ],
-            "aliases": {
-                "LaravelSitemapSpatieSettings": "SkyRaptor\\LaravelSitemapSpatieSettings\\Facades\\LaravelSitemapSpatieSettings"
-            }
+            ]
         }
     },
     "config": {
@@ -102,5 +111,12 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/bumbummen99/laravel-sitemap",
+            "no-api": true
+        }
+    ]
 }

@@ -22,19 +22,23 @@ Use this skill when a Laravel application needs to integrate the Laravel Sitemap
 - confirm the app is a Laravel project
 - inspect the target code paths where the package should be applied
 
-### 2. Apply the package's public API
+### 2. Track sitemap settings
 
-Document how to integrate Laravel Sitemap Spatie Settings here, replacing this placeholder with the integration steps for your package.
+- Install `skyraptor/laravel-sitemap-spatie-settings`; Composer discovers its provider automatically.
+- Add `TracksSitemapSettings` and implement `TrackedSettings` on each Spatie Settings class that affects sitemap URLs.
+- Return `new SettingsChanges([SiteSettings::class])` from the sitemap entry's `changeStrategies()`, or list the class under `laravel-sitemap-spatie-settings.shared` for dependencies shared by every entry with a modification page.
+- Ensure tracked settings use Spatie's database repository on Laravel's default database connection.
+- No extra integration config or migration is needed. When Spatie settings caching is enabled, the package invalidates stale cached values against sitemap page revisions.
 
 ## Rules, References, and Templates
 
 Read before executing:
 
-- no additional resource files for this skill
+- See the package README for a complete settings class and sitemap entry example.
 
 ## Examples
 
-- describe a representative integration scenario for Laravel Sitemap Spatie Settings
+- When sitemap URLs include a configurable site title, track the settings class with `SettingsChanges` so saving it refreshes the affected sitemap page.
 
 ## Anti-patterns
 
