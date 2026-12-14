@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings\Console\Commands;
+namespace SkyRaptor\LaravelSitemapSpatieSettings\Console\Commands;
 
 use Illuminate\Console\Command;
 

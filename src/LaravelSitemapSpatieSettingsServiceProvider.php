@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings;
+namespace SkyRaptor\LaravelSitemapSpatieSettings;
 
 use Illuminate\Support\ServiceProvider;
-use LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings\Console\Commands\LaravelSitemapSpatieSettingsCommand;
+use SkyRaptor\LaravelSitemapSpatieSettings\Console\Commands\LaravelSitemapSpatieSettingsCommand;
 
 class LaravelSitemapSpatieSettingsServiceProvider extends ServiceProvider
 {

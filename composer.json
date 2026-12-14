@@ -32,12 +32,12 @@
     },
     "autoload": {
         "psr-4": {
-            "LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettings\\": "src/"
+            "SkyRaptor\\LaravelSitemapSpatieSettings\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettings\\Tests\\": "tests/",
+            "SkyRaptor\\LaravelSitemapSpatieSettings\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/",
             "Workbench\\Database\\Factories\\": "workbench/database/factories/",
             "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
@@ -87,10 +87,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettingsServiceProvider"
+                "SkyRaptor\\LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettingsServiceProvider"
             ],
             "aliases": {
-                "LaravelSitemapSpatieSettings": "LaravelSitemapSpatieSettings\\LaravelSitemapSpatieSettings\\Facades\\LaravelSitemapSpatieSettings"
+                "LaravelSitemapSpatieSettings": "SkyRaptor\\LaravelSitemapSpatieSettings\\Facades\\LaravelSitemapSpatieSettings"
             }
         }
     },

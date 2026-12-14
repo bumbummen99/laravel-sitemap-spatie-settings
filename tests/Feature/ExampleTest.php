@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings;
+use SkyRaptor\LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings;
 
 it('resolves the singleton', function () {
     expect(app(LaravelSitemapSpatieSettings::class))->toBeInstanceOf(LaravelSitemapSpatieSettings::class);

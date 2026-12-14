@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings\Tests;
+namespace SkyRaptor\LaravelSitemapSpatieSettings\Tests;
 
-use LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettingsServiceProvider;
+use SkyRaptor\LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettingsServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra

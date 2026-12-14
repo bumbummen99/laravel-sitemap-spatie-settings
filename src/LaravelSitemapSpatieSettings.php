@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaravelSitemapSpatieSettings\LaravelSitemapSpatieSettings;
+namespace SkyRaptor\LaravelSitemapSpatieSettings;
 
 class LaravelSitemapSpatieSettings
 {
