@@ -12,11 +12,23 @@ Connects [Spatie Laravel Settings](https://github.com/spatie/laravel-settings) t
 
 ## Installation
 
+Once a release is available on Packagist, you can install the package via Composer:
+
 ```bash
 composer require skyraptor/laravel-sitemap-spatie-settings
 ```
 
-Composer auto-discovers the service provider. The package requires Laravel Sitemap and `spatie/laravel-settings` 3.10.2 or newer in the 3.x series. No additional configuration or migrations are required.
+<details>
+<summary>Installing the development branch</summary>
+
+```bash
+composer config repositories.laravel-sitemap-spatie-settings vcs https://github.com/bumbummen99/laravel-sitemap-spatie-settings
+composer require skyraptor/laravel-sitemap-spatie-settings:dev-master
+```
+
+</details>
+
+Composer auto-discovers the service provider. The package requires Laravel Sitemap `^0.2.0` and `spatie/laravel-settings` 3.10.2 or newer in the 3.x series. No additional configuration or migrations are required.
 
 ## Usage
 

@@ -19,7 +19,7 @@
     "require": {
         "php": "^8.3",
         "illuminate/support": "^12.0||^13.0",
-        "skyraptor/laravel-sitemap": "dev-feat/spatie-settings-companion",
+        "skyraptor/laravel-sitemap": "^0.2.0",
         "spatie/laravel-settings": "^3.10.2"
     },
     "require-dev": {
@@ -111,12 +111,5 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/bumbummen99/laravel-sitemap",
-            "no-api": true
-        }
-    ]
+    "prefer-stable": true
 }
