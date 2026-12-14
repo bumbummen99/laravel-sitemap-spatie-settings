@@ -8,7 +8,7 @@
         "laravel-sitemap-spatie-settings"
     ],
     "homepage": "https://github.com/skyraptor/laravel-sitemap-spatie-settings",
-    "license": "MIT",
+    "license": "AGPL-3.0-only",
     "authors": [
         {
             "name": "Patrick Henninger",
